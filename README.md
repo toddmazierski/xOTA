@@ -154,3 +154,47 @@ cp -f "$WORKING_DIR/award.pdf" "$OUT_FILE"
 
 To archive the statistics, you can enable the archive mode by adding `ARCHIVE=1` to the environment.
 Then you can use `wget` like this to create a local archive: `wget -D39c3.totawatch.de -r -E -k -p https://39c3.totawatch.de`.
+
+## Podman/Docker
+
+This section describes the setup that was used for TOTA at HOPE in the U.S. The same configuration can be used for local development or hosting in production.
+
+### Setup
+
+Add the following to `.env`:
+```
+SQLITE_PATH=/db_data/db.sqlite
+```
+
+### Operation
+
+To start the web server:
+
+```sh
+podman compose up --build
+```
+
+To stop:
+
+```sh
+podman compose down
+```
+
+To run migrations:
+
+```sh
+podman compose run app --env configure migrate --yes
+```
+
+To see other commands:
+
+```sh
+podman compose run app --help
+```
+
+### Volumes
+
+Persistent volumes defined in `docker-compose.yml`:
+
+* `db_data`: the SQLite database
+* `rendered_awards`: PDF awards

@@ -12,6 +12,7 @@
       <div class="table-responsive">
       <table class="table">
         <tr><th>Callsign</th><td>#(user.callsign.callsign)</td><td></td></tr>
+        #if(common.trainingCallsignsEnabled):
         #if(user.callsign.kind == "licensed"):
         <tr><th>Training Callsigns:</th><td></td><td><a class="btn btn-primary" href="/profile/callsign/add">Add Callsign</a></td></tr>
         #for(callsign in trainingCallsigns):
@@ -23,6 +24,7 @@
          </form>
         </td></tr>
         #endfor
+        #endif
         #endif
         #for(credential in credentials):
         #if(credential.authProvider == "credentials-auth"):

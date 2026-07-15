@@ -40,9 +40,11 @@
   <label class="form-label" for="callsign">Callsign</label>
   <input class="form-control" type="text" list="knowncallsigns" id="callsign" name="callsign" value="#(qso.callsign)" minlength=3 maxlength=20 required>
 
+  #if(common.trainingCallsignsEnabled):
   #if(user.callsign.kind == "licensed" || loggingMode == "training"):
   <label class="form-label" for="contactedOperator">Contacted Operator (Trainee Name)</label>
   <input class="form-control" type="text" list="knowncallsigns" id="contactedOperator" name="contactedOperator" value="#(qso.contactedOperator)" minlength=3 maxlength=20>
+  #endif
   #endif
 
   <datalist id="knowncallsigns">
@@ -147,6 +149,7 @@
   <br>
   #endif
 
+  #if(common.trainingCallsignsEnabled):
   #if(user.callsign.kind == "unlicensed" && !editing):
   #if(loggingMode == "training"):
   <p>In Amateur Radio Training Mode</p>
@@ -158,6 +161,7 @@
   <input class="form-control btn btn-secondary" type="submit" value="Change Logging Mode" >
   </form>
   <br>
+  #endif
   #endif
 
   </div>

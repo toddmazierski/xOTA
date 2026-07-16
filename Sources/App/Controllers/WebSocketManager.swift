@@ -22,6 +22,7 @@ final class WebSocketManager: @unchecked Sendable, LifecycleHandler {
 			defer { self.lock.unlock() }
 			self.connections.remove(ws)
 		}
+		ws.pingInterval = .seconds(25)
 	}
 
 	func broadcast(_ message: String) {

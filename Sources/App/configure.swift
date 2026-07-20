@@ -75,7 +75,7 @@ public func configure(_ app: Application) async throws {
 		return HTTPCookies.Value(
 			string: sessionID.string,
 			expires: Date(
-				timeIntervalSinceNow: 60 * 60 * 24 // one day
+				timeIntervalSinceNow: 60 * 60 * 24 * 90 // 90 days
 			),
 			maxAge: nil,
 			domain: nil,

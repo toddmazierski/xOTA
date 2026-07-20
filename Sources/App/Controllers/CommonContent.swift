@@ -24,6 +24,9 @@ struct CommonContent: Codable {
 	static var archive: Bool {
 		return Environment.get("ARCHIVE") != nil
 	}
+	static var trainingCallsignsEnabled: Bool {
+		return Environment.get("TRAINING_CALLSIGNS_ENABLED") != "false"
+	}
 }
 
 protocol CommonContentProviding {
